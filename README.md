@@ -239,6 +239,37 @@ The current system detects acoustic activity.
 It does not yet reliably identify or predict
 honey bee swarming.
 
+## 📸 Physical Prototype
+
+### Complete Smart Honey Bee Box
+
+![Complete Prototype](./complete-prototype.jpg)
+
+### Normal Status Indication
+
+![Normal Status](./normal-status.jpg)
+
+### High Alert Indication
+
+![High Alert](./high-alert-status.jpg)
+
+### Internal Hardware Architecture
+
+![Internal Hardware](./internal-hardware.jpg)
+
+### Hardware Testing
+
+![Hardware Testing](./hardware-testing.jpg)
+
+### Internal Circuit Connections
+
+![Hardware Connections](./hardware-connections.jpg)
+
+## 🎥 Project Demonstration
+
+[Watch Prototype Demonstration](./prototype-demo.mp4)
+
+
 ## 📁 Repository Structure
 
     Smart-Honey-Bee-Box-STM32/
