@@ -1,21 +1,20 @@
-
 # 🐝 Smart Honey Bee Box
 ## Health and Swarm Warning System
 
 ![STM32](https://img.shields.io/badge/Microcontroller-STM32-blue)
 ![Language](https://img.shields.io/badge/Language-C%2FC%2B%2B-green)
-![Status](https://img.shields.io/badge/Status-Working%20Prototype-orange)
+![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+![Status](https://img.shields.io/badge/Status-Prototype-orange)
 ![Domain](https://img.shields.io/badge/Domain-Embedded%20Systems-purple)
 
 ## 📌 Project Overview
 
 The Smart Honey Bee Box is an STM32-based embedded
-system designed to monitor beehive environmental
-conditions and acoustic activity.
+system designed to monitor internal and external
+beehive environmental conditions and acoustic activity.
 
-This project explores the application of embedded
-systems in sustainable agriculture, intelligent
-beekeeping and automated monitoring.
+The system provides real-time local monitoring and
+threshold-based visual and audible warnings.
 
 Developed as part of the Microcontroller and
 Microprocessor mini-project at Saveetha Engineering
@@ -31,33 +30,32 @@ manual inspections. Environmental fluctuations and
 unusual colony activity may go unnoticed between
 inspections.
 
-This project aims to provide continuous monitoring
-and early warnings through an affordable embedded
-hardware system.
+This project explores an affordable embedded system
+for continuous monitoring and early warning.
 
 ## 💡 Proposed Solution
 
 An intelligent beehive monitoring prototype that
-collects environmental and acoustic data, displays
+collects environmental and acoustic data, processes
 sensor readings and generates visual and audible
-alerts based on predefined conditions.
+alerts based on predefined experimental thresholds.
 
 ## ⚙️ Hardware Components
 
 | Component | Purpose |
 |---|---|
 | STM32F103C8T6 | Main processing unit |
-| DHT22 - Internal | Hive temperature and humidity |
-| DHT22 - External | Outside temperature and humidity |
+| DHT22 - Internal | Internal temperature and humidity |
+| DHT22 - External | External temperature and humidity |
 | MAX9814 | Acoustic activity monitoring |
 | 16x2 I2C LCD | Real-time data display |
-| Green LED | Normal status indication |
-| Yellow LED | Activity indication |
-| Red LED | Warning indication |
-| Buzzer | Audible warning |
+| Green LED | Normal status |
+| Yellow LED | Warning and sensor error |
+| Red LED | High alert |
+| Active Buzzer | High alert indication |
+| Passive Buzzer | Warning indication |
 | BC547 | Buzzer switching circuit |
-| IR Flame Sensor | Experimental flame detection |
-| Resistors | Current limiting and signal conditioning |
+| Resistors | Current limiting and interfacing |
 | Power Supply | Hardware power management |
 
 ## 🛠️ Software and Development Tools
@@ -68,137 +66,219 @@ alerts based on predefined conditions.
 - ST-Link V2 Programmer
 - Embedded C/C++
 
+### Required Libraries
+
+- Wire
+- LiquidCrystal_I2C
+- DHT Sensor Library
+
 ## 🏗️ System Architecture
 
 ```mermaid
 flowchart TD
-    A[Internal DHT22] --> E[STM32F103C8T6]
-    B[External DHT22] --> E
-    C[MAX9814 Microphone] --> E
-    D[Experimental Flame Sensor] -.-> E
-    E --> F[16x2 I2C LCD]
-    E --> G[Green LED]
-    E --> H[Yellow LED]
-    E --> I[Red LED]
-    E --> J[Buzzer Alert]
+    A[Internal DHT22] --> D[STM32F103C8T6]
+    B[External DHT22] --> D
+    C[MAX9814 Microphone] --> D
+    D --> E[16x2 I2C LCD]
+    D --> F[Green LED]
+    D --> G[Yellow LED]
+    D --> H[Red LED]
+    D --> I[Active Buzzer]
+    D --> J[Passive Buzzer]
 ```
 
-## 🔌 Circuit Diagram & Hardware Connections
+## 🔌 Circuit Diagram
 
 ![Smart Honey Bee Box Circuit Diagram](./circuit-diagram.webp.png)
 
-The preliminary circuit diagram illustrates the
-hardware connections between the STM32F103C8T6,
-environmental sensors, acoustic monitoring module,
-LCD, LED indicators and buzzer alert system.
+> This is a preliminary circuit illustration.
+> It contains pin assignments and wiring details
+> that differ from the current firmware.
+> Do not use it as a verified wiring reference.
+> An updated circuit diagram is under development.
 
-> Note: This preliminary circuit diagram is subject
-> to hardware verification and further refinement.
-> Pin assignments must be verified against the
-> actual working firmware before reproduction.
+## 📍 STM32 Pin Configuration
 
-## 🚀 Key Features
+The following pin assignments are taken directly
+from the current firmware.
 
-- Internal temperature monitoring
-- External temperature monitoring
-- Internal humidity monitoring
-- External humidity monitoring
-- Acoustic activity monitoring
-- Real-time LCD display
-- Visual status indication
-- Audible warning system
-- Threshold-based alert generation
-- Experimental flame detection
+| Component | STM32 Pin | Interface |
+|---|---|---|
+| DHT22 Inside | PA2 | Digital |
+| DHT22 Outside | PA3 | Digital |
+| MAX9814 OUT | PA0 | ADC |
+| Green LED | PB12 | GPIO |
+| Yellow LED | PB13 | GPIO |
+| Red LED | PB14 | GPIO |
+| Active Buzzer | PB10 | GPIO |
+| Passive Buzzer | PB1 | Tone Output |
+| LCD SDA | PB7 | I2C |
+| LCD SCL | PB6 | I2C |
+
+### LCD Configuration
+
+| Parameter | Value |
+|---|---|
+| Display | 16x2 LCD |
+| Interface | I2C |
+| Address | 0x27 |
+
+## 💻 Firmware
+
+[View STM32 Source Code](./Firmware/Smart_Honey_Bee_Box/Smart_Honey_Bee_Box.ino)
+
+### Firmware Features
+
+- Dual DHT22 sensor interfacing
+- 12-bit ADC configuration
+- Peak-to-peak acoustic measurement
+- Consecutive-window acoustic filtering
+- Non-blocking scheduling using millis()
+- Structured climate data handling
+- Enumerated alert states
+- DHT22 error detection
+- Automatic LCD page switching
+- Active and passive buzzer control
+- Serial debugging at 115200 baud
+
+## ⏱️ Firmware Timing Configuration
+
+| Parameter | Value |
+|---|---|
+| DHT22 Reading Interval | 2500 ms |
+| Microphone Sampling Window | 50 ms |
+| LCD Page Duration | 3000 ms |
+| LCD Refresh Interval | 250 ms |
+| ADC Resolution | 12-bit |
+| ADC Range | 0 to 4095 |
+| Passive Buzzer Frequency | 2000 Hz |
+| Serial Baud Rate | 115200 |
+
+## 🚨 Alert Logic
+
+| State | Trigger | Output |
+|---|---|---|
+| Normal | Valid sensors and no warning conditions | Green LED |
+| Warning | Internal temperature >= 36°C or sustained acoustic warning | Yellow LED + Passive Buzzer |
+| High Alert | Internal temperature >= 39°C or sustained high acoustic activity | Red LED + Active Buzzer |
+| Sensor Error | Startup or invalid DHT22 readings, unless high alert takes priority | Yellow LED + LCD message |
+
+### Acoustic Thresholds
+
+| Parameter | ADC Peak-to-Peak Counts |
+|---|---|
+| Warning | 650 |
+| High Alert | 1200 |
+
+Three consecutive microphone sampling windows
+must exceed the corresponding threshold to
+trigger an acoustic warning or high alert.
+
+These thresholds are experimental bench-testing
+values and require calibration using actual
+beehive acoustic data.
+
+Humidity and external temperature are monitored
+but do not currently trigger alerts.
 
 ## 🔄 Working Principle
 
-1. The internal DHT22 sensor measures temperature
-   and humidity inside the beehive.
+1. The internal DHT22 measures temperature and
+   humidity inside the hive.
 
-2. The external DHT22 sensor measures surrounding
+2. The external DHT22 measures surrounding
    environmental conditions.
 
-3. The MAX9814 microphone monitors acoustic
-   activity within the hive.
+3. The MAX9814 microphone acquires acoustic signals.
 
-4. The STM32 microcontroller collects and processes
-   the sensor readings.
+4. The STM32 calculates the peak-to-peak amplitude
+   of microphone samples over 50 ms windows.
 
-5. Environmental readings are displayed on the
-   16x2 I2C LCD.
+5. Sensor readings are processed using predefined
+   temperature and acoustic thresholds.
 
-6. The firmware compares sensor readings with
-   predefined thresholds.
+6. The LCD automatically switches between internal
+   climate, external climate and acoustic status.
 
-7. LED indicators and the buzzer provide status
-   information and warning alerts.
+7. LEDs and buzzers indicate the current alert state.
+
+8. Sensor readings and status information are
+   transmitted through the serial interface.
 
 ## 🧠 Technical Concepts Implemented
 
 - ARM Cortex-M3 microcontroller architecture
 - Analog-to-Digital Conversion (ADC)
 - General Purpose Input/Output (GPIO)
-- I2C communication protocol
+- I2C communication
 - Digital sensor interfacing
 - Analog signal acquisition
+- Peak-to-peak signal analysis
+- Basic temporal filtering
 - Transistor-based switching
-- Threshold-based decision making
 - Embedded firmware development
-- Hardware prototyping
-- Hardware debugging and testing
+- Non-blocking scheduling
+- Sensor error handling
+- Hardware debugging
 
 ## 📊 Prototype Results
 
 The initial prototype demonstrated:
 
-- Internal and external environmental data acquisition
-- Real-time temperature and humidity display
+- Internal and external climate monitoring
+- Real-time LCD data visualization
 - Microphone response to acoustic variations
 - LED-based status indication
 - Audible warning operation
-- Integration of multiple hardware components
-  with the STM32 microcontroller
+- Integration of multiple sensors with STM32
 
-Further testing in an actual beehive is required
-to validate colony health monitoring and swarm
-prediction accuracy.
+Detailed experimental measurements and field
+validation will be documented in future updates.
 
-## 📁 Planned Repository Structure
+The current system detects acoustic activity.
+It does not yet reliably identify or predict
+honey bee swarming.
+
+## 📁 Repository Structure
 
     Smart-Honey-Bee-Box-STM32/
     ├── README.md
     ├── circuit-diagram.webp.png
-    ├── Firmware/
-    ├── Hardware/
-    ├── Images/
-    ├── Results/
-    ├── Documentation/
-    └── Future-Development/
+    └── Firmware/
+        └── Smart_Honey_Bee_Box/
+            └── Smart_Honey_Bee_Box.ino
+
+Additional hardware documentation, photographs,
+experimental results and development resources
+will be added in future updates.
 
 ## 💪 Advantages
 
 - Continuous environmental monitoring
-- Affordable hardware-based prototype
-- Real-time local data visualization
+- Affordable embedded hardware
+- Real-time local visualization
 - Automated warning generation
 - Modular hardware architecture
+- Sensor error detection
+- Expandable system design
 - Potential for IoT integration
-- Expandable sensor architecture
 
 ## ⚠️ Current Limitations
 
-- Limited to prototype-level testing
-- Threshold-based acoustic monitoring
+- Prototype-level testing
+- Experimental temperature and acoustic thresholds
 - No validated swarm prediction algorithm
-- No remote monitoring dashboard currently
-- No long-term environmental data storage
-- Requires real-world beehive validation
+- No frequency-domain acoustic classification
+- No remote monitoring dashboard
+- No long-term data storage
+- Flame detection not implemented in current firmware
+- Requires actual beehive testing
 - Requires weather-resistant enclosure
 
 ## 🔮 Future Development
 
 The long-term objective is to transform this
-working prototype into a complete intelligent
+prototype into a complete intelligent
 beekeeping product.
 
 ### Phase 1 - Advanced Hardware
@@ -206,6 +286,7 @@ beekeeping product.
 - Hive weight monitoring using load cells
 - Vibration and movement monitoring
 - Additional environmental sensors
+- Experimental flame detection
 - Improved acoustic monitoring
 - Power consumption optimization
 
@@ -221,7 +302,7 @@ beekeeping product.
 ### Phase 3 - Intelligent Monitoring
 
 - Advanced acoustic signal processing
-- Frequency spectrum analysis
+- FFT-based frequency spectrum analysis
 - Machine learning-based swarm prediction
 - Abnormal colony activity detection
 - Predictive health monitoring
@@ -245,7 +326,6 @@ beekeeping product.
 - Agricultural IoT
 - Sustainable farming
 - Embedded systems research
-- Intelligent agricultural automation
 
 ## 👥 Project Contributors
 
@@ -253,6 +333,7 @@ beekeeping product.
 - Jeeva Adithiyan SK
 - Jagadish V
 - Kishore S
+- Harshith Sanjai I
 
 ## 🏫 Academic Information
 
@@ -267,13 +348,16 @@ beekeeping product.
 ## 📈 Project Status
 
 - [x] Initial hardware prototype
-- [x] STM32 microcontroller integration
-- [x] Environmental sensor interfacing
+- [x] STM32 integration
+- [x] Dual DHT22 interfacing
 - [x] Acoustic activity monitoring
+- [x] 12-bit ADC configuration
 - [x] LCD display integration
-- [x] LED and buzzer alerts
+- [x] LED and buzzer alert logic
+- [x] Sensor error handling
+- [x] Firmware documentation
+- [ ] Corrected circuit diagram
 - [ ] Advanced sensor integration
-- [ ] Wireless communication
 - [ ] IoT dashboard integration
 - [ ] Cloud data storage
 - [ ] Machine learning integration
