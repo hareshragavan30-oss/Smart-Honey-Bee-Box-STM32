@@ -89,14 +89,13 @@ flowchart TD
 
 ## 🔌 Circuit Diagram
 
-![Smart Honey Bee Box Circuit Diagram](./circuit-diagram.webp.png)
+The following schematic represents the actual hardware connections of the STM32-based Smart Honey Bee Box prototype.
 
-> This is a preliminary circuit illustration.
-> It contains pin assignments and wiring details
-> that differ from the current firmware.
-> Do not use it as a verified wiring reference.
-> An updated circuit diagram is under development.
+![Smart Honey Bee Box Circuit Schematic](./beehive-schematic-corrected.png)
 
+[View Scalable SVG Schematic](./beehive-schematic-corrected.svg)
+
+The pin mapping has been verified against the physical prototype. Electrical design validation and firmware alignment are pending.
 ## 📍 STM32 Pin Configuration
 
 The following pin assignments are taken directly
