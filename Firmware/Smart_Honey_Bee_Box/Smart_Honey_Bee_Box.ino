@@ -12,7 +12,6 @@ const uint32_t YELLOW_LED_PIN = PB13;
 const uint32_t RED_LED_PIN    = PB14;
 
 const uint32_t ACTIVE_BUZZER_PIN  = PB10;
-const uint32_t PASSIVE_BUZZER_PIN = PB1;
 
 // Starting values for bench testing. Tune after measuring your setup.
 // Microphone thresholds are peak-to-peak ADC counts on a 12-bit scale.
