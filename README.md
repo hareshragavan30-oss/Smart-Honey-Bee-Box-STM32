@@ -267,7 +267,10 @@ honey bee swarming.
 
 ## 🎥 Project Demonstration
 
-[Watch Prototype Demonstration](./prototype-demo.mp4)
+
+## 🎥 Project Demonstration
+
+[Download and Watch Prototype Demonstration](https://github.com/hareshragavan30-oss/Smart-Honey-Bee-Box-STM32/raw/refs/heads/main/prototype-demo.mp4)
 
 
 ## 📁 Repository Structure
@@ -364,8 +367,7 @@ beekeeping product.
 - Jeeva Adithiyan SK
 - Jagadish V
 - Kishore S
-- Harshith Sanjai I
-
+- 
 ## 🏫 Academic Information
 
 **Institution:** Saveetha Engineering College
