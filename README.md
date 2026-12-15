@@ -267,9 +267,6 @@ honey bee swarming.
 
 ## 🎥 Project Demonstration
 
-
-## 🎥 Project Demonstration
-
 [Download and Watch Prototype Demonstration](https://github.com/hareshragavan30-oss/Smart-Honey-Bee-Box-STM32/raw/refs/heads/main/prototype-demo.mp4)
 
 
