@@ -312,6 +312,8 @@ The long-term objective is to transform this
 prototype into a complete intelligent
 beekeeping product.
 
+[View Complete Product Development Roadmap](./ROADMAP.md)
+
 ### Phase 1 - Advanced Hardware
 
 - Hive weight monitoring using load cells
