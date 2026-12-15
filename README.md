@@ -40,23 +40,31 @@ collects environmental and acoustic data, processes
 sensor readings and generates visual and audible
 alerts based on predefined experimental thresholds.
 
-## ⚙️ Hardware Components
+## Hardware Connections
 
-| Component | Purpose |
-|---|---|
-| STM32F103C8T6 | Main processing unit |
-| DHT22 - Internal | Internal temperature and humidity |
-| DHT22 - External | External temperature and humidity |
-| MAX9814 | Acoustic activity monitoring |
-| 16x2 I2C LCD | Real-time data display |
-| Green LED | Normal status |
-| Yellow LED | Warning and sensor error |
-| Red LED | High alert |
-| Active Buzzer | High alert indication |
-| Passive Buzzer | Warning indication |
-| BC547 | Buzzer switching circuit |
-| Resistors | Current limiting and interfacing |
-| Power Supply | Hardware power management |
+| Component | STM32 Pin | Supply Voltage |
+|---|---|---|
+| MAX9814 Microphone | PA0 | 5V |
+| Internal DHT22 | PA1 | 3.3V |
+| External DHT22 | PA2 | 3.3V |
+| Flame Sensor (DO) | PA4 | 3.3V |
+| Green LED | PB0 | GPIO |
+| Red LED | PA5 | GPIO |
+| Yellow LED | PB10 | GPIO |
+| Active Buzzer | PB11 | 5V |
+| LCD SDA | PB7 | 5V module |
+| LCD SCL | PB8 | 5V module |
+
+### Additional Circuit Details
+
+- Three 220Ω LED series resistors.
+- BC547 transistor with a 1kΩ base resistor for buzzer control.
+- Single 5V active buzzer.
+- Software I2C communication for the LCD.
+- LCD I2C address: 0x27.
+- Common ground for all components.
+- USB-powered STM32 Blue Pill.
+
 
 ## 🛠️ Software and Development Tools
 
@@ -96,6 +104,7 @@ The following schematic represents the actual hardware connections of the STM32-
 [View Scalable SVG Schematic](./beehive-schematic-corrected.svg)
 
 The pin mapping has been verified against the physical prototype. Electrical design validation and firmware alignment are pending.
+
 ## 📍 STM32 Pin Configuration
 
 The following pin assignments are taken directly
@@ -153,32 +162,31 @@ from the current firmware.
 | Passive Buzzer Frequency | 2000 Hz |
 | Serial Baud Rate | 115200 |
 
-## 🚨 Alert Logic
+## System Alert Logic
 
-| State | Trigger | Output |
+| Condition | LED Indicator | Buzzer |
 |---|---|---|
-| Normal | Valid sensors and no warning conditions | Green LED |
-| Warning | Internal temperature >= 36°C or sustained acoustic warning | Yellow LED + Passive Buzzer |
-| High Alert | Internal temperature >= 39°C or sustained high acoustic activity | Red LED + Active Buzzer |
-| Sensor Error | Startup or invalid DHT22 readings, unless high alert takes priority | Yellow LED + LCD message |
+| Normal operation | Green | OFF |
+| High acoustic activity | Yellow | OFF |
+| DHT22 sensor error | Yellow | OFF |
+| Flame detected | Red | ON |
 
-### Acoustic Thresholds
+### Monitoring Parameters
 
-| Parameter | ADC Peak-to-Peak Counts |
-|---|---|
-| Warning | 650 |
-| High Alert | 1200 |
+- Internal temperature and humidity.
+- External temperature and humidity.
+- Acoustic activity using 12-bit ADC.
+- Acoustic warning threshold: 1200 ADC peak-to-peak.
+- Experimental flame detection.
+- DHT22 readings every 2.5 seconds.
+- Automatic LCD page switching every 3.5 seconds.
 
-Three consecutive microphone sampling windows
-must exceed the corresponding threshold to
-trigger an acoustic warning or high alert.
+### Current Limitations
 
-These thresholds are experimental bench-testing
-values and require calibration using actual
-beehive acoustic data.
-
-Humidity and external temperature are monitored
-but do not currently trigger alerts.
+- Temperature and humidity threshold alerts are not yet implemented.
+- Acoustic activity is monitored, but swarm prediction requires further validation.
+- Flame detection is experimental and is not a certified fire safety system.
+- Electrical reliability and long-term field testing are pending.
 
 ## 🔄 Working Principle
 
