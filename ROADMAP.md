@@ -1,91 +1,78 @@
+# Project Development Roadmap
 
-# Product Development Roadmap
+## Smart Honey Bee Box – Health and Swarm Warning System
 
-## Smart Honey Bee Box
-### Health and Swarm Warning System
+**Long-term vision:** Develop a reliable, intelligent and connected beehive monitoring product for precision beekeeping.
 
-## Vision
+## Phase 1 – Functional Prototype (Completed)
 
-To develop a reliable, affordable and intelligent
-beehive monitoring system for modern beekeeping.
+- [x] STM32F103C8T6 integration
+- [x] Internal and external temperature monitoring
+- [x] Internal and external humidity monitoring
+- [x] Acoustic activity monitoring using MAX9814
+- [x] Experimental flame detection
+- [x] LED status indicators
+- [x] Active buzzer alert
+- [x] LCD monitoring interface
+- [x] Software I2C implementation
+- [x] Hardware schematic documentation
+- [x] Working prototype firmware
 
-## Phase 1 - Functional Prototype
+## Phase 2 – Enhanced Monitoring
 
-- [x] STM32-based embedded system
-- [x] Internal temperature and humidity monitoring
-- [x] External temperature and humidity monitoring
-- [x] Acoustic activity monitoring
-- [x] LCD-based monitoring
-- [x] LED status indication
-- [x] Audible alert system
-- [x] Physical prototype
-- [x] Prototype demonstration video
-- [x] Firmware documentation
-
-## Phase 2 - Advanced Hardware
-
+- [ ] Temperature threshold alerts
+- [ ] Humidity threshold alerts
 - [ ] Hive weight monitoring using load cells
-- [ ] Accelerometer and gyroscope integration
-- [ ] Improved acoustic sensing
-- [ ] Environmental sensor calibration
-- [ ] Battery monitoring
-- [ ] Low-power operation
-- [ ] Custom PCB development
-- [ ] Weather-resistant enclosure
+- [ ] Vibration and hive movement monitoring
+- [ ] Acoustic frequency analysis
+- [ ] Adaptive acoustic warning thresholds
+- [ ] Improved sensor fault detection
+- [ ] Sensor calibration
 
-## Phase 3 - IoT and Remote Monitoring
+## Phase 3 – IoT and Remote Monitoring
 
 - [ ] Wireless connectivity
 - [ ] Real-time monitoring dashboard
-- [ ] Cloud-based data storage
-- [ ] Historical data visualization
-- [ ] Remote alert notifications
-- [ ] Multiple hive monitoring
-- [ ] Device connectivity monitoring
-- [ ] Secure data transmission
+- [ ] Cloud-based historical data storage
+- [ ] Remote warning notifications
+- [ ] Environmental trend visualization
+- [ ] Multi-hive monitoring
+- [ ] Offline data buffering
+- [ ] Secure device communication
 
-## Phase 4 - Intelligent Monitoring
+## Phase 4 – Intelligent Hive Analysis
 
-- [ ] Bee acoustic dataset collection
-- [ ] Acoustic frequency analysis
-- [ ] Environmental trend analysis
-- [ ] Abnormal activity detection
-- [ ] Sensor data fusion
-- [ ] Embedded machine learning
-- [ ] Experimental swarm prediction
-- [ ] False alarm reduction
+- [ ] Collection of real honey bee colony data
+- [ ] Acoustic pattern classification
+- [ ] Abnormal colony activity detection
+- [ ] Environmental and acoustic data correlation
+- [ ] Experimental swarm prediction algorithms
+- [ ] Prediction accuracy and false-alarm evaluation
 
-## Phase 5 - Product Validation
+## Phase 5 – Product Engineering
 
-- [ ] Real-world beehive testing
-- [ ] Long-duration reliability testing
-- [ ] Power consumption optimization
-- [ ] Sensor accuracy validation
-- [ ] Swarm prediction accuracy evaluation
-- [ ] Environmental durability testing
-- [ ] Beekeeper feedback collection
-
-## Phase 6 - Product Development
-
-- [ ] Final hardware architecture
-- [ ] Production-ready PCB
-- [ ] Product enclosure design
+- [ ] Custom PCB design
+- [ ] Electrical protection and reliability improvements
+- [ ] Low-power firmware optimization
+- [ ] Battery management system
+- [ ] Weather-resistant enclosure
+- [ ] Modular sensor connections
+- [ ] Watchdog and automatic fault recovery
 - [ ] Manufacturing cost optimization
+
+## Phase 6 – Field Validation and Product Readiness
+
+- [ ] Testing in real beehives
+- [ ] Long-term environmental monitoring
+- [ ] Collaboration with beekeepers
+- [ ] Reliability and repeatability testing
+- [ ] Product safety and compliance assessment
 - [ ] Intellectual property assessment
-- [ ] Regulatory and safety assessment
 - [ ] Pilot deployment
-- [ ] Commercial feasibility assessment
-
-## Long-Term Objective
-
-Transform the academic prototype into a practical,
-scalable and scientifically validated intelligent
-beehive monitoring product.
+- [ ] Product readiness evaluation
 
 ## Current Status
 
-Functional academic prototype.
+Version 1.0 – Functional hardware prototype.
 
-Advanced features listed in this roadmap represent
-planned development and have not yet been implemented
-or validated.
+The current system demonstrates environmental monitoring, acoustic activity monitoring and experimental flame warning. Advanced swarm prediction and commercial product readiness remain future development objectives.
